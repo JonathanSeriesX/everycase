@@ -314,6 +314,7 @@ export default async function CasePage({ params }: CaseRouteProps) {
         data={productJsonLd(
           data,
           defaultImages.map((image) => image.src),
+          info.skuGroups?.flatMap((group) => group.orderNumbers) ?? [],
         )}
       />
       <JsonLd data={breadcrumbJsonLd(trail)} />

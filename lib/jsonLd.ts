@@ -2,6 +2,7 @@ import type { Crumb } from "../components/Breadcrumb";
 import { CURRENCIES } from "./currencies";
 import { getCaseName } from "./caseName";
 import type { CaseRecord } from "./getCasesFromCSV";
+import { formatOrderNumber, getPreferredRegion } from "./productRegions";
 import { getReleaseDateIso } from "./releaseDates";
 import { SITE_URL } from "./siteUrl";
 
@@ -24,8 +25,13 @@ export function breadcrumbJsonLd(trail: Crumb[]) {
 }
 
 /** Catalogue entry with historical launch prices. */
-export function productJsonLd(data: CaseRecord, imageUrls: string[]) {
+export function productJsonLd(
+  data: CaseRecord,
+  imageUrls: string[],
+  orderNumbers: string[],
+) {
   const url = `${SITE_URL}/case/${data.SKU}`;
+  const orderNumber = formatOrderNumber(data.SKU, getPreferredRegion(data.regions));
   const releaseDate = getReleaseDateIso(data.SKU);
   const name = getCaseName(data);
   const prices = CURRENCIES.filter((code) => data.prices[code]).map((code) => ({
@@ -43,9 +49,10 @@ export function productJsonLd(data: CaseRecord, imageUrls: string[]) {
     mainEntity: {
       "@type": "Product",
       name,
-      description: `${name} (Apple ${data.SKU})${releaseDate ? `, released ${releaseDate}` : ""}.`,
-      sku: data.SKU,
-      mpn: data.SKU,
+      description: `${name} (Apple ${orderNumber})${releaseDate ? `, released ${releaseDate}` : ""}.`,
+      sku: orderNumber,
+      mpn: orderNumber,
+      ...(orderNumbers.length > 1 && { identifier: orderNumbers }),
       url,
       brand: { "@type": "Brand", name: "Apple" },
       ...(data.colour && { color: data.colour }),
