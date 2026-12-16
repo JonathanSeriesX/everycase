@@ -23,30 +23,35 @@ export function breadcrumbJsonLd(trail: Crumb[]) {
   };
 }
 
-/** schema.org Product for a case page. Prices are launch MSRPs — most of the
- *  catalogue is long discontinued, so they're emitted as plain price/currency
- *  pairs with no availability claim. */
+/** Catalogue entry with historical launch prices. */
 export function productJsonLd(data: CaseRecord, imageUrls: string[]) {
   const url = `${SITE_URL}/case/${data.SKU}`;
   const releaseDate = getReleaseDateIso(data.SKU);
-  const offers = CURRENCIES.filter((code) => data.prices[code]).map((code) => ({
-    "@type": "Offer",
-    price: data.prices[code],
-    priceCurrency: code,
-    url,
+  const name = getCaseName(data);
+  const prices = CURRENCIES.filter((code) => data.prices[code]).map((code) => ({
+    "@type": "PropertyValue",
+    name: `Launch MSRP (${code})`,
+    value: `${data.prices[code]} ${code}`,
   }));
 
   return {
     "@context": "https://schema.org",
-    "@type": "Product",
-    name: getCaseName(data),
-    sku: data.SKU,
-    mpn: data.SKU,
+    "@type": "ItemPage",
+    name,
     url,
-    brand: { "@type": "Brand", name: "Apple" },
-    ...(data.colour && { color: data.colour }),
-    ...(releaseDate && { releaseDate }),
-    ...(imageUrls.length > 0 && { image: imageUrls }),
-    ...(offers.length > 0 && { offers }),
+    isPartOf: { "@type": "WebSite", name: "Everycase", url: SITE_URL },
+    mainEntity: {
+      "@type": "Product",
+      name,
+      description: `${name} (Apple ${data.SKU})${releaseDate ? `, released ${releaseDate}` : ""}.`,
+      sku: data.SKU,
+      mpn: data.SKU,
+      url,
+      brand: { "@type": "Brand", name: "Apple" },
+      ...(data.colour && { color: data.colour }),
+      ...(releaseDate && { releaseDate }),
+      ...(imageUrls.length > 0 && { image: imageUrls }),
+      ...(prices.length > 0 && { additionalProperty: prices }),
+    },
   };
 }
