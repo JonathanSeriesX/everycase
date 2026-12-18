@@ -31,7 +31,10 @@ export function productJsonLd(
   orderNumbers: string[],
 ) {
   const url = `${SITE_URL}/case/${data.SKU}`;
-  const orderNumber = formatOrderNumber(data.SKU, getPreferredRegion(data.regions));
+  const orderNumber = formatOrderNumber(
+    data.SKU,
+    getPreferredRegion(data.regions),
+  );
   const releaseDate = getReleaseDateIso(data.SKU);
   const name = getCaseName(data);
   const prices = CURRENCIES.filter((code) => data.prices[code]).map((code) => ({
