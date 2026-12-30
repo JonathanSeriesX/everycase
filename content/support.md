@@ -25,8 +25,7 @@ You can buy me a [nice latte](https://www.youtube.com/shorts/h75W1uhL-iQ) here:
 Or by using:
 
 - [Revolut](https://revolut.me/evgenii69)
-- \$DOGE — DCC1hzkqFazBZ3oemGKaLRxkVCGVrV9psa
-- \$USDT-TRC20 — TNhgaQw2n9WxsddLhaXnx1HvEEYsScmsrW
+- \$USDT-TRC20 — TZ5fVWkQYhjXMWcta7z5frsoFuAeYADxGB
 
 Noticeable contributions will be acknowledged in [Credits](about#contributors--patrons) if you so desire
 
