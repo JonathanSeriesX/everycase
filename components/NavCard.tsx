@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import type { HeroCase } from "../lib/catalogue";
 import { everypreviewUrl } from "../lib/imageCdn";
+import CaseImage from "./CaseImage.client";
 import styles from "../styles/VerticalCarousel.module.css";
 
 interface NavCardProps {
@@ -12,6 +13,7 @@ interface NavCardProps {
   heroCase?: HeroCase | null;
   /** Full image URL override; wins over the hero case's artwork. */
   image?: string;
+  appleFallback?: boolean;
 }
 
 // Navigation cards (home → group → model page) reuse the case-card shell so
@@ -23,6 +25,7 @@ export default function NavCard({
   subtitle,
   heroCase,
   image,
+  appleFallback,
 }: NavCardProps) {
   const code = (heroCase?.alt_thumbnail || heroCase?.SKU || "").trim();
   const src = image ?? (code ? everypreviewUrl(code) : null);
@@ -34,16 +37,20 @@ export default function NavCard({
       <article className={styles.caseCard}>
         <Link href={href} className={styles.cardLink}>
           <div className={styles.imageShell}>
-            {src && (
-              <Image
-                src={src}
-                width={512}
-                height={512}
-                alt=""
-                className={styles.image}
-                unoptimized
-                loading="eager"
-              />
+            {appleFallback && image === undefined ? (
+              <CaseImage code={code} priority />
+            ) : (
+              src && (
+                <Image
+                  src={src}
+                  width={512}
+                  height={512}
+                  alt=""
+                  className={styles.image}
+                  unoptimized
+                  loading="eager"
+                />
+              )
             )}
           </div>
           <strong className={`${styles.caseTitle} ${styles.linkTitle}`}>

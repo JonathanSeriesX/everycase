@@ -48,6 +48,7 @@ export default async function HomePage() {
                 subtitle={page.blurb}
                 heroCase={getHeroCase(page)}
                 image={page.image}
+                appleFallback
               />
             );
           }
@@ -65,6 +66,7 @@ export default async function HomePage() {
               subtitle={group.blurb}
               heroCase={getGroupHeroCase(group)}
               image={group.image}
+              appleFallback
             />
           );
         })}
